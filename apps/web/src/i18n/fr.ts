@@ -27,6 +27,7 @@ export const fr = {
     find: 'Trouver un professeur',
     teacherSpace: 'Espace professeur',
     tracking: 'Suivi',
+    favorites: 'Favoris',
     moderation: 'Modération',
     becomeTeacher: 'Devenir professeur',
     home: 'DINE, accueil',
@@ -39,6 +40,14 @@ export const fr = {
     closeMenu: 'Fermer le menu',
     currencyLabel: 'Devise',
     myAccount: 'Mon compte',
+  },
+  favorites: {
+    add: 'Ajouter aux favoris',
+    remove: 'Retirer des favoris',
+    title: 'Mes favoris',
+    intro: 'Les professeurs que vous avez gardés de côté.',
+    empty: 'Aucun favori pour l’instant. Touchez le cœur sur la fiche d’un professeur pour le retrouver ici.',
+    browse: 'Trouver un professeur',
   },
   nameAsk: {
     title: 'Comment vous appelez-vous ?',

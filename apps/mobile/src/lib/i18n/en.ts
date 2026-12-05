@@ -20,6 +20,7 @@ export const en: Messages = {
     findTeacher: 'Find a teacher',
   },
   titles: {
+    favorites: 'My favourites',
     group: 'Group',
     groupNew: 'Create a group',
     join: 'Join a group',
@@ -141,6 +142,15 @@ export const en: Messages = {
     message: 'Send a message',
     introVideo: 'Introduction video',
     messageSoon: { title: 'Messaging coming soon', text: (first) => `You will soon be able to write to ${first} directly. Meanwhile, book a 30-minute trial lesson at half price: it is the best way to get to know each other.` },
+  },
+  favorites: {
+    add: 'Add to favourites',
+    remove: 'Remove from favourites',
+    title: 'My favourites',
+    intro: 'The teachers you have saved.',
+    empty: 'No favourites yet. Tap the heart on a teacher’s profile to find them here.',
+    browse: 'Find a teacher',
+    open: 'Favourites',
   },
   account: {
     title: 'My account',

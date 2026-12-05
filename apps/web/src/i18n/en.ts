@@ -29,6 +29,7 @@ export const en: Messages = {
     find: 'Find a teacher',
     teacherSpace: 'Teacher area',
     tracking: 'Progress',
+    favorites: 'Favourites',
     moderation: 'Moderation',
     becomeTeacher: 'Become a teacher',
     home: 'DINE, home',
@@ -41,6 +42,14 @@ export const en: Messages = {
     closeMenu: 'Close the menu',
     currencyLabel: 'Currency',
     myAccount: 'My account',
+  },
+  favorites: {
+    add: 'Add to favourites',
+    remove: 'Remove from favourites',
+    title: 'My favourites',
+    intro: 'The teachers you have saved.',
+    empty: 'No favourites yet. Tap the heart on a teacher’s profile to find them here.',
+    browse: 'Find a teacher',
   },
   nameAsk: {
     title: 'What is your name?',

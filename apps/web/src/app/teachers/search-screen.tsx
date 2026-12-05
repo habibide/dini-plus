@@ -7,6 +7,7 @@ import Link from 'next/link'
 import { useSearchParams } from 'next/navigation'
 import { useCallback, useEffect, useRef, useState, type ReactNode } from 'react'
 import { useFormat, useT } from '@/i18n/locale'
+import { FavoriteButton } from '@/components/favorite'
 import { IntroVideoButton, LINE_ICONS, LineIcon, MessageButton, Modal, Money, Monogram, VerifiedShield, buttonCls, cx, useCountryOf } from '@/components/ui'
 
 /** La riwaya ne concerne que la récitation : Coran, tajwid, ou toutes matières confondues. */
@@ -324,7 +325,7 @@ function CategoryTags({ t }: { t: TeacherCard }) {
 }
 
 /** Carte professeur façon Preply : photo, nom vérifié, matières, langues, accroche ; prix, chiffres et actions à droite. */
-function TeacherCardView({ t }: { t: TeacherCard }) {
+export function TeacherCardView({ t }: { t: TeacherCard }) {
   const all = useT()
   const m = all.search
   const fmt = useFormat()
@@ -334,7 +335,8 @@ function TeacherCardView({ t }: { t: TeacherCard }) {
   return (
     // Toute la carte est cliquable : le lien du nom la recouvre ; les boutons restent au-dessus et gardent leur action.
     <article className="group relative grid cursor-pointer gap-5 rounded-md border-[1.5px] border-line bg-white p-5 transition hover:border-ink md:grid-cols-[minmax(0,1fr)_240px] md:p-6">
-      <div className="flex min-w-0 gap-4 sm:gap-5">
+      <FavoriteButton teacherId={t.id} name={t.name} className="absolute end-3 top-3 z-10" />
+      <div className="flex min-w-0 gap-4 pe-10 sm:gap-5">
         <Link href={href} tabIndex={-1} aria-hidden className="shrink-0"><Monogram name={t.name} size="xl" square photo={t.photoUrl} /></Link>
         <div className="flex min-w-0 flex-col gap-2">
           <h2 className="flex flex-wrap items-center gap-2 font-display text-2xl">

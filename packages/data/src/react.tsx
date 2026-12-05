@@ -148,6 +148,45 @@ function useWrite<A, R>(fn: (api: DiniApi, arg: A) => Promise<R>) {
 
 export const useCreateBooking = () => useWrite((api, draft: BookingDraft) => api.createBooking(draft))
 export const useStartPayment = () => useWrite((api, a: { paymentId: string; returnUrl?: string }) => api.startPayment(a.paymentId, a.returnUrl))
+/**
+ * Favoris du compte connecté. Le cœur change tout de suite (mise à jour optimiste),
+ * puis la liste est relue ; sans compte, `toggle` renvoie false pour que l'écran propose de se connecter.
+ */
+export function useFavorites() {
+  const { api, account } = useDini()
+  const qc = useQueryClient()
+  const key = ['favorites', account?.userId]
+  const ids = useQuery({ queryKey: key, queryFn: () => api.listFavoriteIds(), enabled: !!account })
+  const set = useMutation({
+    mutationFn: (a: { teacherId: string; on: boolean }) => api.setFavorite(a.teacherId, a.on),
+    onMutate: async ({ teacherId, on }) => {
+      await qc.cancelQueries({ queryKey: key })
+      const before = qc.getQueryData<string[]>(key)
+      qc.setQueryData<string[]>(key, (cur = []) => on ? [teacherId, ...cur.filter((x) => x !== teacherId)] : cur.filter((x) => x !== teacherId))
+      return { before }
+    },
+    onError: (_e, _a, ctx) => { if (ctx) qc.setQueryData(key, ctx.before) },
+    onSettled: () => { void qc.invalidateQueries({ queryKey: ['favorites'] }); void qc.invalidateQueries({ queryKey: ['favorite-teachers'] }) },
+  })
+  const list = ids.data ?? []
+  return {
+    signedIn: !!account,
+    ids: list,
+    has: (teacherId: string) => list.includes(teacherId),
+    toggle: (teacherId: string) => {
+      if (!account) return false
+      set.mutate({ teacherId, on: !list.includes(teacherId) })
+      return true
+    },
+    error: set.error,
+  }
+}
+
+export function useFavoriteTeachers() {
+  const { api, place, account } = useDini()
+  return useQuery({ queryKey: ['favorite-teachers', account?.userId, place], queryFn: () => api.favoriteTeachers(place), enabled: !!account })
+}
+
 export const useCancelBooking = () => useWrite((api, id: string) => api.cancelBooking(id))
 export const useDisputeBooking = () => useWrite((api, id: string) => api.disputeBooking(id))
 export const useAddLearner = () => useWrite((api, a: { name: string; birthYear: number }) => api.addLearner(a.name, a.birthYear))

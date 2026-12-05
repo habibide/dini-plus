@@ -6,6 +6,7 @@ import Link from 'next/link'
 import { useParams } from 'next/navigation'
 import { useState } from 'react'
 import { useFormat, useT } from '@/i18n/locale'
+import { FavoriteButton } from '@/components/favorite'
 import {
   IntroVideo, LINE_ICONS, LineIcon, MessageButton, Modal, Money, Monogram, Sanad, Stars, VerifiedShield,
   buttonCls, cx, useCountryOf, type BadgeKey,
@@ -89,12 +90,13 @@ export function ProfileScreen() {
         <header className="flex flex-col gap-5">
           <div className="flex items-center gap-5">
             <Monogram name={t.name} size="lg" square photo={t.photoUrl} />
-            <div className="flex min-w-0 flex-col gap-1.5">
+            <div className="flex min-w-0 flex-1 flex-col gap-1.5">
               <h1 className="flex flex-wrap items-center gap-2 font-display text-4xl md:text-5xl">
                 {t.name}{t.verification.identity && <button type="button" onClick={() => setBadge('identity')} className="cursor-pointer"><VerifiedShield title={all.badges.identity.label} /></button>}
               </h1>
               <p className="font-semibold">{m.role[t.gender]} · {from.name} {from.flag}</p>
             </div>
+            <FavoriteButton teacherId={t.id} name={t.name} className="self-start" />
           </div>
           <p className="text-lg">{t.headline}</p>
           {explained.length > 0 && (

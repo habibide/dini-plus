@@ -538,6 +538,31 @@ export function createSupabaseApi(client: DiniClient, storage: KeyValueStorage, 
       return slots.map((s) => Date.parse(s))
     },
 
+    // Favoris -------------------------------------------------------------------------
+
+    /** Professeurs mis en favori par le compte connecté, du plus récent au plus ancien. */
+    async listFavoriteIds(): Promise<string[]> {
+      await userId()
+      const rows = must(await client.from('favorites').select('teacher_id').order('created_at', { ascending: false }))
+      return rows.map((r) => r.teacher_id)
+    },
+
+    async favoriteTeachers(p: Place): Promise<TeacherCard[]> {
+      const [ids, list] = await Promise.all([this.listFavoriteIds(), withPrices(p)])
+      const byId = new Map(list.map((t) => [t.id, t]))
+      return ids.flatMap((id) => byId.get(id) ?? [])
+    },
+
+    async setFavorite(teacherId: string, on: boolean) {
+      if (on) {
+        const { error } = await client.from('favorites').insert({ teacher_id: teacherId })
+        if (error && error.code !== '23505') fail(error)
+      } else {
+        const { error } = await client.from('favorites').delete().eq('teacher_id', teacherId)
+        if (error) fail(error)
+      }
+    },
+
     // Famille ----------------------------------------------------------------------
 
     async getFamily() {

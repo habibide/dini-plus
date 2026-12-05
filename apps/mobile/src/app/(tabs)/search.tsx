@@ -9,6 +9,7 @@ import { useEffect, useState, type ReactNode } from 'react'
 import { ActivityIndicator, FlatList, Modal, Pressable, ScrollView, Switch, View } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
 import { Button, CategoryTags, Chip, IntroVideo, MessageButton, Monogram, T, VerifiedMark, font, useCountryOf } from '@/lib/ui'
+import { FavoriteButton } from '@/lib/favorite'
 import { useFormat, useT } from '@/lib/i18n'
 
 // Recherche, comme sur le site : « Je veux apprendre », filtres (spécialisation selon la matière,
@@ -205,7 +206,7 @@ export default function Search() {
 }
 
 /** Carte professeur façon Preply. */
-function TeacherCardView({ t }: { t: TeacherCard }) {
+export function TeacherCardView({ t }: { t: TeacherCard }) {
   const all = useT()
   const m = all.search
   const fmt = useFormat()
@@ -218,7 +219,7 @@ function TeacherCardView({ t }: { t: TeacherCard }) {
       style={({ pressed }) => ({ marginHorizontal: 20, marginBottom: 14, padding: 16, gap: 12, borderRadius: 16, borderWidth: 1.5, borderColor: pressed ? colors.ink : colors.line, backgroundColor: colors.white })}>
       <View style={{ flexDirection: 'row', gap: 14 }}>
         <Monogram name={t.name} size={84} square photo={t.photoUrl} />
-        <View style={{ flex: 1, gap: 6 }}>
+        <View style={{ flex: 1, gap: 6, paddingEnd: 36 }}>
           <View style={{ flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 }}>
             <T tone="title" style={{ fontSize: 19 }}>{t.name}</T>
             {t.verification.identity && <VerifiedMark label={all.badges.identity} />}
@@ -228,6 +229,7 @@ function TeacherCardView({ t }: { t: TeacherCard }) {
           <T style={{ fontSize: 14, lineHeight: 19 }}>🎓 {t.subjects.map((s) => fmt.label(subject(s).label)).join(', ')}</T>
           <T style={{ fontSize: 14, lineHeight: 19 }}>{m.speaks} {t.languages.map((l) => fmt.label(LANGUAGES.find((x) => x.id === l)!.label)).join(', ')}</T>
         </View>
+        <FavoriteButton teacherId={t.id} name={t.name} style={{ position: 'absolute', top: -10, end: -10 }} />
       </View>
       {t.videoUrl ? <IntroVideo src={t.videoUrl} poster={t.photoUrl} compact /> : null}
       <T numberOfLines={3} style={{ fontSize: 15, lineHeight: 21 }}><T style={{ fontFamily: font.bold }}>{t.headline}</T>{t.bio ? ` — ${t.bio}` : ''}</T>

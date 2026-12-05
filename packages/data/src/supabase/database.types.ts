@@ -51,6 +51,7 @@ export type Database = {
       }>
       group_members: Table<{ id: string; group_id: string; family_id: string; learner_id: string; status: string; joined_at: string }>
       group_sessions: Table<{ id: string; group_id: string; teacher_id: string; subject: string; starts_at: string; minutes: number; status: string; delivered_at: string | null }>
+      favorites: Table<{ user_id: string; teacher_id: string; created_at: string }>
       teacher_documents: Table<{ id: number; teacher_id: string; path: string; file_name: string; content_type: string; size: number; created_at: string }>
       teacher_credentials: Table<{
         id: number; institution: string; kind: string; position: number; riwaya: string | null; sanad: string[] | null

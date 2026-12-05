@@ -18,6 +18,7 @@ export const fr = {
     findTeacher: 'Trouver un professeur',
   },
   titles: {
+    favorites: 'Mes favoris',
     group: 'Groupe',
     groupNew: 'Créer un groupe',
     join: 'Rejoindre un groupe',
@@ -139,6 +140,15 @@ export const fr = {
     message: 'Envoyer un message',
     introVideo: 'Vidéo de présentation',
     messageSoon: { title: 'Messagerie bientôt disponible', text: (first: string) => `Vous pourrez bientôt écrire directement à ${first}. En attendant, réservez une séance d’essai de 30 minutes à moitié prix : c’est le meilleur moyen de faire connaissance.` },
+  },
+  favorites: {
+    add: 'Ajouter aux favoris',
+    remove: 'Retirer des favoris',
+    title: 'Mes favoris',
+    intro: 'Les professeurs que vous avez gardés de côté.',
+    empty: 'Aucun favori pour l’instant. Touchez le cœur sur la fiche d’un professeur pour le retrouver ici.',
+    browse: 'Trouver un professeur',
+    open: 'Favoris',
   },
   account: {
     title: 'Mon compte',

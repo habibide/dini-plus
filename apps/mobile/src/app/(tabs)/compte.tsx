@@ -27,6 +27,11 @@ export default function Compte() {
         </Section>
       )}
       {account && !account.name.trim() && <AskName />}
+      {account && account.role !== 'teacher' && (
+        <View style={{ paddingHorizontal: 20 }}>
+          <Button title={t.favorites.open} kind="ghost" onPress={() => router.push('/favorites')} />
+        </View>
+      )}
       <Section title={m.language}>
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6 }}>
           {LOCALES.map((l) => <Chip key={l} label={LOCALE_NAMES[l]} on={fmt.locale === l} onPress={() => setLocale(l)} />)}
