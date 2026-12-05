@@ -1,7 +1,13 @@
+import { Suspense } from 'react'
+import { HomeGate } from './home-gate'
 import { HomeScreen } from './home-screen'
 
-// Accueil : même déroulé que la maquette Claude Design (bannière, chiffres, matières,
-// suivi, trois étapes, garantie, recrutement, institutions).
+// Accueil : page de présentation (bannière, chiffres, matières, suivi, trois étapes, garantie,
+// recrutement, institutions) pour les visiteurs ; espace personnel une fois connecté.
 export default function Home() {
-  return <HomeScreen />
+  return (
+    <Suspense fallback={<HomeScreen />}>
+      <HomeGate />
+    </Suspense>
+  )
 }
