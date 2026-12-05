@@ -4,6 +4,7 @@ import { Stack, router, useLocalSearchParams } from 'expo-router'
 import { useRef, useState } from 'react'
 import { ActivityIndicator, Pressable, ScrollView, Share, View, type ScrollViewInstance } from 'react-native'
 import { useSafeAreaInsets } from 'react-native-safe-area-context'
+import { FavoriteButton } from '@/lib/favorite'
 import { Button, IntroVideo, MessageButton, Monogram, Sanad, T, VerifiedMark, font, useCountryOf } from '@/lib/ui'
 import { useFormat, useT } from '@/lib/i18n'
 import { SITE_URL } from '@/lib/api'
@@ -65,6 +66,7 @@ export default function TeacherScreen() {
             </View>
             <T style={{ fontFamily: font.semibold }}>{m.role[t.gender]} · {from.name} {from.flag}</T>
           </View>
+          <FavoriteButton teacherId={t.id} name={t.name} style={{ alignSelf: 'flex-start' }} />
         </View>
         <T style={{ fontSize: 17, lineHeight: 24 }}>{t.headline}</T>
         {explained.map((x) => (

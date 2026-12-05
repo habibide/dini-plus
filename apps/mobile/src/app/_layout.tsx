@@ -28,6 +28,7 @@ export default function RootLayout() {
       <Stack screenOptions={{ headerTintColor: colors.green, headerStyle: { backgroundColor: colors.paper }, contentStyle: { backgroundColor: colors.paper }, headerBackTitle: t.common.back, headerTitleStyle: { fontFamily: 'PlusJakartaSans_700Bold' }, headerShadowVisible: false }}>
         <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
         <Stack.Screen name="teacher/[id]" options={{ title: t.titles.profile }} />
+        <Stack.Screen name="favorites" options={{ title: t.titles.favorites }} />
         <Stack.Screen name="book/[id]/[at]" options={{ title: t.titles.booking }} />
         <Stack.Screen name="report/[id]" options={{ title: t.titles.report }} />
         <Stack.Screen name="session/[id]" options={{ title: t.titles.session }} />

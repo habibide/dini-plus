@@ -34,6 +34,7 @@ export const ar: Messages = {
     find: 'ابحث عن معلّم',
     teacherSpace: 'فضاء المعلّم',
     tracking: 'المتابعة',
+    favorites: 'المفضلة',
     moderation: 'الإشراف',
     becomeTeacher: 'كن معلّمًا',
     home: 'DINE، الصفحة الرئيسية',
@@ -46,6 +47,14 @@ export const ar: Messages = {
     closeMenu: 'إغلاق القائمة',
     currencyLabel: 'العملة',
     myAccount: 'حسابي',
+  },
+  favorites: {
+    add: 'أضف إلى المفضلة',
+    remove: 'أزل من المفضلة',
+    title: 'مفضلتي',
+    intro: 'المعلّمون الذين احتفظت بهم.',
+    empty: 'لا توجد مفضلة بعد. اضغط على القلب في صفحة المعلّم لتجده هنا.',
+    browse: 'ابحث عن معلّم',
   },
   nameAsk: {
     title: 'ما اسمك؟',
