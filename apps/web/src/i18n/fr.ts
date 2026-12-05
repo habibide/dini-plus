@@ -492,6 +492,7 @@ export const fr = {
     opening: 'Ouverture de la salle…',
     frame: 'Salle de cours vidéo',
     hint: 'Autorisez la caméra et le micro quand le navigateur le demande. La salle ferme 15 minutes après la fin prévue du cours.',
+    screenShare: 'Le partage d’écran fonctionne depuis un ordinateur (Chrome, Edge, Firefox ou Safari sur Mac). Les navigateurs de téléphone ne le permettent pas, mais on peut suivre un partage depuis un téléphone.',
     join: 'Rejoindre le cours',
     opensHint: 'La salle ouvre 10 minutes avant le début.',
     opensAt: (time: string) => `Salle ouverte à ${time}`,
