@@ -494,6 +494,7 @@ export const en: Messages = {
     opening: 'Opening the room…',
     frame: 'Video classroom',
     hint: 'Allow the camera and microphone when your browser asks. The room closes 15 minutes after the scheduled end of the lesson.',
+    screenShare: 'Screen sharing works from a computer (Chrome, Edge, Firefox or Safari on Mac). Phone browsers do not support it, but you can still watch a shared screen from a phone.',
     join: 'Join the lesson',
     opensHint: 'The room opens 10 minutes before the start.',
     opensAt: (time) => `Room opens at ${time}`,

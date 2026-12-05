@@ -35,6 +35,7 @@ export function ClassroomScreen() {
           className="h-[75vh] min-h-[480px] w-full rounded-sm border border-line bg-ink" />
       )}
       <p className="text-sm text-muted">{m.hint}</p>
+      <p className="text-sm text-muted">{m.screenShare}</p>
     </div>
   )
 }
